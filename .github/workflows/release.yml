@@ -30,7 +30,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/vibexp/vibexp
+  IMAGE_NAME: ghcr.io/telaeris/frontdoor
 
 jobs:
   release:
