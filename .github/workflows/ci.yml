@@ -796,7 +796,9 @@ jobs:
     # stop running on every PR. The event guard keeps `push` unaffected.
     #
     # Runs only in vibexp/vibexp: forks such as Telaeris/frontdoor have no
-    # SONAR_TOKEN, so the scan could only fail there.
+    # SONAR_TOKEN, so the scan could only fail there. Such a fork must also keep
+    # sonar-fork.yml disabled (Telaeris/frontdoor does), so the complement rule
+    # above only holds upstream.
     if: >-
       always() &&
       github.repository == 'vibexp/vibexp' &&
