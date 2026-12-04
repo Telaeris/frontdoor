@@ -794,8 +794,14 @@ jobs:
     # for INTERNAL PRs too: this job would skip them and sonar-fork.yml would
     # also skip them (its full_name check matches), so Sonar would silently
     # stop running on every PR. The event guard keeps `push` unaffected.
+    #
+    # Runs only in vibexp/vibexp: forks such as Telaeris/frontdoor have no
+    # SONAR_TOKEN, so the scan could only fail there. Such a fork must also keep
+    # sonar-fork.yml disabled (Telaeris/frontdoor does), so the complement rule
+    # above only holds upstream.
     if: >-
       always() &&
+      github.repository == 'vibexp/vibexp' &&
       !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) &&
       !(github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/')) &&
       (needs.unit.result == 'success' || needs.integration.result == 'success' || needs.frontend-test.result == 'success') &&
